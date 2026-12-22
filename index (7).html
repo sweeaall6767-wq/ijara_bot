@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ijara-Check — Toshkentda maklersiz va tekshirilgan uylar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--green:#10B981;--bg:#F8FAFC;--line:#E2E8F0;--muted:#64748B;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted);font-size:.95rem}
+h2{font-size:1.7rem;font-weight:800}
+.section{padding:56px 20px}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+
+.header{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.3rem}
+.logo-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--green);color:#fff;font-size:1rem}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:.95rem}
+.menu a:hover{color:var(--green)}
+.actions{display:flex;gap:8px}
+.burger{display:none;margin-left:auto;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+
+.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);cursor:pointer;transition:.15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#1e293b}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--line)}
+.btn.big{padding:14px 22px;align-self:end}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+.hero{background:var(--ink);color:#fff;padding:72px 0 56px}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;max-width:780px}
+.lead{margin:18px 0 32px;max-width:640px;color:#CBD5E1;font-size:1.1rem}
+.search{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;background:#fff;color:var(--ink);padding:18px;border-radius:var(--r)}
+.search label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.search select{font:inherit;color:var(--ink);padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.search input[type=range]{accent-color:var(--green);margin-top:10px}
+.search b{color:var(--ink)}
+.trust{margin-top:16px;color:#6EE7B7;font-weight:600;font-size:.95rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#CBD5E1,#94A3B8)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.badges{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.badge{font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--green);color:#fff}
+.badge.dark{background:var(--ink)}
+.fav{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:1.15rem;cursor:pointer;color:var(--muted)}
+.fav.on{color:#E11D48}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.price{font-size:1.4rem;font-weight:800}
+.price small{font-size:.85rem;font-weight:600;color:var(--muted)}
+.card h3{font-size:1rem;font-weight:700}
+.addr{color:var(--muted);font-size:.9rem}
+.uni{font-size:.9rem;font-weight:600;color:#047857;background:#ECFDF5;padding:6px 10px;border-radius:8px}
+.specs{display:flex;gap:14px;font-size:.88rem;color:var(--muted);padding-top:4px}
+.body .btn{margin-top:auto}
+
+.band{background:#fff;border-block:1px solid var(--line)}
+.mate .avatar{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.mate{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.mate .top{display:flex;gap:12px;align-items:center}
+.mate h3{font-size:1.05rem}
+.habits{font-size:.92rem;color:#334155}
+
+.steps{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px}
+.steps span{color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.footer{background:var(--ink);color:#94A3B8;padding:24px 0;font-size:.9rem}
+
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.overlay[hidden]{display:none}
+.modal{position:relative;background:#fff;border-radius:var(--r);padding:28px;width:100%;max-width:460px;max-height:92vh;overflow:auto;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:1.8rem;cursor:pointer;color:var(--muted)}
+.modal h3{font-size:1.25rem;margin-bottom:6px;padding-right:24px}
+.contact-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.contact-row .btn{flex:1;text-align:center;min-width:150px}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:600}
+.form input,.form select{font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;transition:.25s;z-index:60;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:960px){.search{grid-template-columns:1fr 1fr}.btn.big{grid-column:1/-1}}
+@media(max-width:820px){
+  .burger{display:block}
+  .actions{display:none}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line);margin:0}
+  .menu.open{display:flex}
+}
+@media(max-width:520px){.search{grid-template-columns:1fr}.hero{padding:48px 0 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Panellar ===== */
+[hidden]{display:none!important}
+.badge.warn{background:#F59E0B}
+#panelView{display:none}
+body.panel-mode #panelView{display:block;min-height:70vh}
+body.panel-mode main>section:not(#panelView){display:none}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.sm{padding:7px 12px;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column}
+.stat b{font-size:1.9rem}
+.stat span{color:var(--muted);font-size:.9rem}
+.ph{margin:28px 0 10px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.pact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="logo-mark">✓</span>Ijara-Check</a>
+    <button class="burger" id="burger" aria-label="Menyu">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#uylar">Uylar</a>
+      <a href="#sherik">Sherik topish (Roommate)</a>
+      <a href="#qanday">Qanday ishlaydi?</a>
+      <a href="#" data-post>E'lon berish</a>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost" id="loginBtn">Kirish</button>
+      <button class="btn primary" data-post>E'lon joylash</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Toshkentda maklersiz va 100% tekshirilgan uylar</h1>
+    <p class="lead">Rieltorlarga 50% komissiya to'lamang. To'g'ridan-to'g'ri uy egalari bilan bog'laning va o'zingizga mos sherik toping.</p>
+    <form class="search" id="searchForm">
+      <label>Tuman
+        <select id="fDistrict"><option value="">Barchasi</option><option>Mirzo Ulug'bek</option><option>Chilonzor</option><option>Yunusobod</option><option>Shayxontohur</option><option>Yakkasaroy</option></select>
+      </label>
+      <label>Universitet
+        <select id="fUni"><option value="">Tanlanmagan</option><option>TATU</option><option>Westminster</option><option>INHA</option><option>O'zMU</option><option>TDYU</option></select>
+      </label>
+      <label>Maksimal narx: <b id="priceOut">$1000</b>
+        <input type="range" id="fPrice" min="100" max="1000" step="50" value="1000">
+      </label>
+      <label>Xonalar soni
+        <select id="fRooms"><option value="">Barchasi</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select>
+      </label>
+      <button class="btn primary big" type="submit">Qidirish</button>
+    </form>
+    <p class="trust">✓ Har bir uy egasi pasport va mulk hujjati bo'yicha tekshirilgan</p>
+  </div>
+</section>
+
+<section class="wrap section" id="uylar">
+  <div class="head-row"><h2>Uylar ro'yxati</h2><span id="count" class="muted"></span></div>
+  <div class="grid" id="listings"></div>
+  <p class="empty" id="empty" hidden>Mos uy topilmadi. Narxni oshiring yoki tumanni "Barchasi" ga o'zgartiring.</p>
+</section>
+
+<section class="band" id="sherik">
+  <div class="wrap section">
+    <div class="head-row"><h2>Sherik topish</h2><span class="muted">Ijara pulini baham ko'ring</span></div>
+    <div class="grid" id="mates"></div>
+  </div>
+</section>
+
+<section class="wrap section" id="qanday">
+  <h2>Qanday ishlaydi?</h2>
+  <ol class="steps">
+    <li><b>1. Qidiring</b><span>Tuman, universitet va byudjetingizni tanlang.</span></li>
+    <li><b>2. Tekshirilgan egasi bilan gaplashing</b><span>Telefon yoki Telegram orqali, vositachisiz.</span></li>
+    <li><b>3. Shartnoma tuzing</b><span>Komissiyasiz. Uy egasi bilan bevosita kelishasiz.</span></li>
+  </ol>
+</section>
+<section class="wrap section" id="panelView"></section>
+</main>
+
+<footer class="footer"><div class="wrap">© 2026 Ijara-Check · Toshkent · MVP prototip</div></footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" id="closeModal" aria-label="Yopish">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
+const UNIS = ["TATU", "Westminster", "INHA", "O'zMU", "TDYU"];
+// Tuman -> universitetgacha taxminiy vaqt (daqiqa, metro/avtobus)
+const TIMES = {
+  "Mirzo Ulug'bek": [10, 25, 15, 12, 25],
+  "Chilonzor": [20, 25, 30, 30, 15],
+  "Yunusobod": [20, 30, 22, 28, 25],
+  "Shayxontohur": [8, 20, 25, 25, 10],
+  "Yakkasaroy": [18, 15, 28, 30, 20]
+};
+
+let listings = [
+  { id: 1, title: "Yorug' 2 xonali kvartira", district: "Mirzo Ulug'bek", addr: "Buyuk Ipak Yo'li metrosi", price: 350, rooms: 2, area: 58, floor: "5/9", img: U("1502672260266-1c1ef2d93688"), phone: "+998 90 123 45 67", tg: "uyegasi_aziz" },
+  { id: 2, title: "Zamonaviy studiya", district: "Yunusobod", addr: "Minor metrosi yonida", price: 280, rooms: 1, area: 36, floor: "3/12", img: U("1522708323590-d24dbb6b0267"), phone: "+998 91 234 56 78", tg: "nilufar_ijara" },
+  { id: 3, title: "Oilaviy 3 xonali uy", district: "Chilonzor", addr: "Chilonzor metrosi, 7-kvartal", price: 450, rooms: 3, area: 82, floor: "2/5", img: U("1560448204-e02f11c3d0e2"), phone: "+998 93 345 67 89", tg: "bobur_uy" },
+  { id: 4, title: "Markazdagi 1 xonali", district: "Yakkasaroy", addr: "Shota Rustaveli ko'chasi", price: 320, rooms: 1, area: 41, floor: "4/9", img: U("1493809842364-78817add7ffb"), phone: "+998 94 456 78 90", tg: "dilshod_home" },
+  { id: 5, title: "Ta'mirlangan 2 xonali", district: "Shayxontohur", addr: "Gafur Gulom metrosi", price: 300, rooms: 2, area: 52, floor: "6/9", img: U("1484154218962-a197022b5858"), phone: "+998 97 567 89 01", tg: "malika_kv" },
+  { id: 6, title: "Keng 4 xonali kvartira", district: "Mirzo Ulug'bek", addr: "Ming O'rik metrosi", price: 700, rooms: 4, area: 120, floor: "7/12", img: U("1560185007-cde436f6a4d0"), phone: "+998 88 678 90 12", tg: "sardor_estate" },
+  { id: 7, title: "Talabalar uchun arzon 1 xona", district: "Chilonzor", addr: "Novza metrosi", price: 160, rooms: 1, area: 30, floor: "1/5", img: U("1513694203232-719a280e022f"), phone: "+998 99 789 01 23", tg: "zafar_ijara" },
+  { id: 8, title: "Panoramali 3 xonali", district: "Yunusobod", addr: "Yunusobod 19-kvartal", price: 520, rooms: 3, area: 90, floor: "10/16", img: U("1505691938895-1758d7feb511"), phone: "+998 90 890 12 34", tg: "kamola_uy" },
+  { id: 9, title: "Metro yonidagi 2 xonali", district: "Chilonzor", addr: "Bodomzor metrosi", price: 260, rooms: 2, area: 50, floor: "3/9", img: U("1556912172-45b7abe8b7e1"), phone: "+998 90 210 33 44", tg: "aziz_bodomzor", owner: "Aziz" },
+  { id: 10, title: "Yangi qurilgan studiya", district: "Mirzo Ulug'bek", addr: "Oybek metrosi", price: 380, rooms: 1, area: 38, floor: "8/16", img: U("1600585154340-be6161a56a0c"), phone: "+998 91 320 44 55", tg: "gulnora_kv", owner: "Gulnora" },
+  { id: 11, title: "Universitet yaqinidagi 1 xona", district: "Shayxontohur", addr: "Beruniy metrosi", price: 190, rooms: 1, area: 32, floor: "2/5", img: U("1600607687939-ce8a6c25118c"), phone: "+998 93 430 55 66", tg: "rustam_ijara", owner: "Rustam" },
+  { id: 12, title: "Hashamatli 3 xonali", district: "Yakkasaroy", addr: "Bobur ko'chasi", price: 850, rooms: 3, area: 105, floor: "5/8", img: U("1600566753190-17f0baa2a6c3"), phone: "+998 94 540 66 77", tg: "shahlo_prime", owner: "Shahlo" },
+  { id: 13, title: "Arzon 2 xonali, talabalarga", district: "Yunusobod", addr: "Shahriston metrosi", price: 240, rooms: 2, area: 48, floor: "4/9", img: U("1600210492486-724fe5c67fb0"), phone: "+998 97 650 77 88", tg: "otabek_uy", owner: "Otabek" },
+  { id: 14, title: "Jihozlangan 2 xonali", district: "Mirzo Ulug'bek", addr: "Minor yaqinida", price: 420, rooms: 2, area: 62, floor: "6/12", img: U("1600573472550-8090b5e0745e"), phone: "+998 88 760 88 99", tg: "zulfiya_home", owner: "Zulfiya" },
+  { id: 15, title: "Quyoshli 1 xonali kvartira", district: "Chilonzor", addr: "Chilonzor 9-kvartal", price: 200, rooms: 1, area: 34, floor: "5/9", img: U("1598928506311-c55ded91a20c"), phone: "+998 99 870 99 00", tg: "bekzod_ijara", owner: "Bekzod", verified: false },
+  { id: 16, title: "Katta 4 xonali oilaviy uy", district: "Yunusobod", addr: "Yunusobod 4-mavze", price: 650, rooms: 4, area: 130, floor: "3/5", img: U("1554995207-c18c203602cb"), phone: "+998 90 980 11 22", tg: "nodira_estate", owner: "Nodira", verified: false },
+  { id: 17, title: "Remont qilingan 3 xonali", district: "Shayxontohur", addr: "Chorsu metrosi", price: 400, rooms: 3, area: 78, floor: "2/4", img: U("1536376072261-38c75010e6c9"), phone: "+998 91 090 22 33", tg: "farhod_chorsu", owner: "Farhod" },
+  { id: 18, title: "Minimalist studiya", district: "Yakkasaroy", addr: "Mirobod yaqinida", price: 340, rooms: 1, area: 35, floor: "7/10", img: U("1618221195710-dd6b41faaea6"), phone: "+998 93 190 33 44", tg: "laylo_studio", owner: "Laylo" },
+  { id: 19, title: "Metroga 3 daqiqa, 2 xonali", district: "Mirzo Ulug'bek", addr: "Buyuk Ipak Yo'li", price: 310, rooms: 2, area: 54, floor: "1/9", img: U("1615874959474-d609969a20ed"), phone: "+998 97 290 44 55", tg: "ilhom_kv", owner: "Ilhom" },
+  { id: 20, title: "Tinch hovlidagi 2 xonali", district: "Chilonzor", addr: "Qatortol ko'chasi", price: 280, rooms: 2, area: 56, floor: "1/2", img: U("1583847268964-b28dc8f51f92"), phone: "+998 88 390 55 66", tg: "malohat_uy", owner: "Malohat" }
+];
+const mates = [
+  { name: "Jasur", age: 20, where: "TATU, 3-kurs", budget: 150, habits: "Chekmayman, tinchlikni yaxshi ko'raman, kech uxlayman.", tg: "jasur_tatu" },
+  { name: "Madina", age: 19, where: "Westminster, 2-kurs", budget: 200, habits: "Chekmayman, tozalikni yoqtiraman, erta turaman.", tg: "madina_wiut" },
+  { name: "Akmal", age: 24, where: "IT kompaniya, dasturchi", budget: 250, habits: "Uydan masofaviy ishlayman, mehmon chaqirmayman, mushukni yaxshi ko'raman.", tg: "akmal_dev" },
+  { name: "Sevara", age: 22, where: "INHA, magistratura", budget: 180, habits: "Chekmayman, kitob o'qishni yaxshi ko'raman, kechqurun tinch.", tg: "sevara_inha" }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const favs = new Set();
+let selUni = "";
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2800);
+}
+function openModal(html) { $("#modalBody").innerHTML = html; $("#overlay").hidden = false; }
+function closeModal() { $("#overlay").hidden = true; }
+
+function uniLine(l) {
+  const row = TIMES[l.district];
+  if (!row) return "🎓 Universitetgacha: ma'lumot yo'q";
+  const i = selUni ? UNIS.indexOf(selUni) : row.indexOf(Math.min(...row));
+  return `🎓 ${UNIS[i]} gacha metro/avtobusda ~${row[i]} daqiqa`;
+}
+
+function render(list) {
+  $("#listings").innerHTML = list.map(l => `
+    <article class="card">
+      <div class="thumb">
+        <img src="${esc(l.img)}" alt="${esc(l.title)}" loading="lazy" onerror="this.remove()">
+        <div class="badges">${l.verified === false ? '<span class="badge warn">⏳ Tekshiruvda</span>' : '<span class="badge">✓ Tekshirilgan (Uy egasi)</span>'}<span class="badge dark">0% Makler</span></div>
+        <button class="fav ${favs.has(l.id) ? "on" : ""}" data-fav="${l.id}" aria-label="Sevimlilar">${favs.has(l.id) ? "♥" : "♡"}</button>
+      </div>
+      <div class="body">
+        <div class="price">$${l.price} <small>/ oyiga</small></div>
+        <h3>${esc(l.title)}</h3>
+        <div class="addr">${esc(l.district)} tumani, ${esc(l.addr)}</div>
+        <div class="uni">${uniLine(l)}</div>
+        <div class="specs"><span>🛏 ${l.rooms} xona</span><span>📐 ${l.area} m²</span><span>🏢 ${esc(l.floor)} qavat</span></div>
+        <button class="btn primary" data-info="${l.id}">Batafsil / Bog'lanish</button>
+      </div>
+    </article>`).join("");
+  $("#count").textContent = `${list.length} ta tekshirilgan e'lon`;
+  $("#empty").hidden = list.length > 0;
+}
+
+function filtered() {
+  const d = $("#fDistrict").value, p = +$("#fPrice").value, r = $("#fRooms").value;
+  selUni = $("#fUni").value;
+  return listings.filter(l =>
+    (!d || l.district === d) && l.price <= p &&
+    (!r || (r === "4" ? l.rooms >= 4 : l.rooms === +r)));
+}
+
+function renderMates() {
+  $("#mates").innerHTML = mates.map((m, i) => `
+    <article class="mate">
+      <div class="top"><div class="avatar">${m.name[0]}</div>
+        <div><h3>${m.name}, ${m.age} yosh</h3><div class="muted">${m.where}</div></div></div>
+      <div><b>Byudjet: $${m.budget}</b> <span class="muted">/ oyiga</span></div>
+      <p class="habits">${m.habits}</p>
+      <button class="btn primary" data-mate="${i}">Bog'lanish</button>
+    </article>`).join("");
+}
+
+function postForm() {
+  openModal(`
+    <h3>E'lon joylash</h3><p class="muted">Uy egasi sifatida bepul joylashtiring.</p>
+    <form class="form" id="postForm">
+      <label>Sarlavha<input name="title" required maxlength="60" placeholder="Masalan: Yorug' 2 xonali kvartira"></label>
+      <label>Tuman<select name="district">${Object.keys(TIMES).map(d => `<option>${d}</option>`).join("")}</select></label>
+      <label>Narx ($ / oyiga)<input name="price" type="number" min="50" max="5000" required></label>
+      <label>Xonalar soni<select name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Rasm URL<input name="img" type="url" placeholder="https://..."></label>
+      <label>Telefon<input name="phone" type="tel" placeholder="+998 90 000 00 00"></label>
+      <button class="btn green" type="submit">E'lonni joylash</button>
+    </form>`);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("[data-post]")) { e.preventDefault(); $("#menu").classList.remove("open"); postForm(); return; }
+  const fav = t.closest("[data-fav]");
+  if (fav) { const id = +fav.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); render(filtered()); toast(favs.has(id) ? "Sevimlilarga qo'shildi" : "Sevimlilardan olib tashlandi"); return; }
+  const info = t.closest("[data-info]");
+  if (info) {
+    const l = listings.find(x => x.id === +info.dataset.info);
+    openModal(`<h3>${esc(l.title)}</h3>
+      <p class="muted">${esc(l.district)} tumani, ${esc(l.addr)} · $${l.price} / oyiga</p>
+      <p class="uni" style="margin-top:12px">${uniLine(l)}</p>
+      <p style="margin-top:14px"><span class="badge">✓ Tekshirilgan uy egasi</span> <span class="badge dark">0% Makler</span></p>
+      <p style="margin-top:14px"><b>Uy egasi telefoni:</b><br>${esc(l.phone || "Ko'rsatilmagan")}</p>
+      <div class="contact-row">
+        <a class="btn primary" href="tel:${esc((l.phone || "").replace(/\s/g, ""))}">📞 Qo'ng'iroq</a>
+        <a class="btn green" target="_blank" rel="noopener" href="https://t.me/${esc(l.tg || "ijaracheck")}">Telegram</a>
+      </div>`);
+    return;
+  }
+  const mate = t.closest("[data-mate]");
+  if (mate) {
+    const m = mates[+mate.dataset.mate];
+    openModal(`<h3>${m.name} bilan bog'lanish</h3><p class="muted">${m.where} · byudjet $${m.budget}</p>
+      <div class="contact-row"><a class="btn green" target="_blank" rel="noopener" href="https://t.me/${m.tg}">Telegramda yozish</a></div>`);
+    return;
+  }
+  if (t.id === "overlay" || t.closest("#closeModal")) closeModal();
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id === "searchForm") {
+    e.preventDefault(); render(filtered());
+    $("#uylar").scrollIntoView();
+  }
+  if (e.target.id === "postForm") {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    listings.unshift({
+      id: Date.now(), title: f.get("title").trim(), district: f.get("district"), addr: "Yangi e'lon",
+      price: +f.get("price"), rooms: +f.get("rooms"), area: "—", floor: "—",
+      img: f.get("img") || U("1502672260266-1c1ef2d93688"), phone: f.get("phone"), tg: "",
+      verified: false, owner: session ? session.name : "Mehmon"
+    });
+    closeModal();
+    $("#searchForm").reset(); $("#priceOut").textContent = "$1000";
+    render(filtered()); $("#uylar").scrollIntoView();
+    toast("E'lon qo'shildi va ro'yxatning boshida ko'rinadi");
+  }
+});
+
+$("#fPrice").addEventListener("input", e => $("#priceOut").textContent = "$" + e.target.value);
+$("#fUni").addEventListener("change", () => render(filtered()));
+$("#burger").addEventListener("click", () => $("#menu").classList.toggle("open"));
+$("#loginBtn").addEventListener("click", () => session ? openPanel() : loginModal());
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+render(listings);
+renderMates();
+
+/* ===== Admin va foydalanuvchi panellari ===== */
+let session = null, userTab = "favs";
+const users = [{ name: "Dilnoza", phone: "+998 90 111 22 33" }, { name: "Sherzod", phone: "+998 93 444 55 66" }];
+const stBadge = l => l.verified === false ? '<span class="badge warn">⏳ Tekshiruvda</span>' : '<span class="badge">✓ Tekshirilgan</span>';
+const prow = (l, btns) => `<div class="prow"><div><b>${esc(l.title)}</b><div class="muted">${esc(l.district)} · $${l.price}${l.owner ? " · " + esc(l.owner) : ""}</div></div><div class="pact">${stBadge(l)}${btns}</div></div>`;
+const actBtn = (a, id, label, cls = "") => `<button class="btn sm ${cls}" data-act="${a}" data-id="${id}">${label}</button>`;
+
+function loginModal() {
+  openModal(`<h3>Kirish</h3><p class="muted">Demo: rolni tanlang.</p>
+    <div class="tabs"><button class="tab on" data-role="user">Foydalanuvchi</button><button class="tab" data-role="admin">Admin</button></div>
+    <form class="form" id="loginForm"><input type="hidden" name="role" value="user">
+      <label>Ism yoki login<input name="name" required></label>
+      <label id="passLbl" hidden>Parol<input name="pass" type="password"></label>
+      <label id="phoneLbl">Telefon<input name="phone" type="tel" placeholder="+998 90 000 00 00"></label>
+      <p class="muted" id="hint">Istalgan ism bilan kiring.</p>
+      <button class="btn green" type="submit">Kirish</button></form>`);
+}
+function openPanel() { document.body.classList.add("panel-mode"); renderPanel(); scrollTo(0, 0); }
+function closePanel() { document.body.classList.remove("panel-mode"); }
+
+function renderPanel() {
+  if (!session) return;
+  const admin = session.role === "admin";
+  $("#panelView").innerHTML = `<div class="head-row"><h2>${admin ? "Admin panel" : "Salom, " + esc(session.name)}</h2>
+    <div class="pact"><button class="btn sm" data-act="back">Saytga qaytish</button><button class="btn sm" data-act="logout">Chiqish</button></div></div>`
+    + (admin ? adminHtml() : userHtml());
+}
+function adminHtml() {
+  const ver = listings.filter(l => l.verified !== false).length;
+  const stat = (n, t) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`;
+  return `<div class="stats">${stat(listings.length, "Jami e'lonlar")}${stat(ver, "Tekshirilgan")}${stat(listings.length - ver, "Tasdiq kutmoqda")}${stat(users.length, "Foydalanuvchilar")}</div>
+    <h3 class="ph">E'lonlar moderatsiyasi</h3>
+    ${listings.map(l => prow(l, actBtn("contact", l.id, "📞 Bog'lanish") + (l.verified === false ? actBtn("verify", l.id, "Tasdiqlash", "green") : "") + actBtn("del", l.id, "O'chirish"))).join("") || '<p class="muted">E\'lon yo\'q.</p>'}
+    <h3 class="ph">Sherik anketalari</h3>
+    ${mates.map((m, i) => `<div class="prow"><div><b>${m.name}, ${m.age}</b><div class="muted">${m.where} · $${m.budget}</div></div><div class="pact">${actBtn("delmate", i, "O'chirish")}</div></div>`).join("") || '<p class="muted">Anketa yo\'q.</p>'}
+    <h3 class="ph">Foydalanuvchilar</h3>
+    ${users.map(u => `<div class="prow"><div><b>${esc(u.name)}</b><div class="muted">${esc(u.phone || "—")}</div></div></div>`).join("")}`;
+}
+function userHtml() {
+  const tabs = [["favs", "Sevimlilar"], ["mine", "Mening e'lonlarim"], ["me", "Profil"]]
+    .map(([k, t]) => `<button class="tab ${userTab === k ? "on" : ""}" data-act="tab" data-id="${k}">${t}</button>`).join("");
+  let body;
+  if (userTab === "favs") {
+    const f = listings.filter(l => favs.has(l.id));
+    body = f.length ? f.map(l => prow(l, `<button class="btn sm" data-info="${l.id}">Bog'lanish</button>` + actBtn("unfav", l.id, "Olib tashlash"))).join("")
+      : '<p class="empty">Hali sevimli uy yo\'q. Katalogda ♡ tugmasini bosing.</p>';
+  } else if (userTab === "mine") {
+    const m = listings.filter(l => l.owner === session.name);
+    body = `<p style="margin-bottom:12px"><button class="btn green" data-post>+ Yangi e'lon</button></p>`
+      + (m.length ? m.map(l => prow(l, actBtn("del", l.id, "O'chirish"))).join("") : '<p class="empty">Siz hali e\'lon joylamagansiz.</p>');
+  } else {
+    body = `<div class="prow"><div><b>${esc(session.name)}</b><div class="muted">${esc(session.phone || "Telefon ko'rsatilmagan")}</div></div></div>`;
+  }
+  return `<div class="tabs">${tabs}</div>${body}`;
+}
+
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-role]");
+  if (r) {
+    const admin = r.dataset.role === "admin";
+    $("#loginForm [name=role]").value = r.dataset.role;
+    document.querySelectorAll("[data-role]").forEach(b => b.classList.toggle("on", b === r));
+    $("#passLbl").hidden = !admin; $("#phoneLbl").hidden = admin;
+    $("#hint").textContent = admin ? "Demo admin: login admin, parol admin123" : "Istalgan ism bilan kiring.";
+    return;
+  }
+  if (e.target.closest(".menu a:not([data-post]), .logo")) closePanel();
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const a = b.dataset.act, id = +b.dataset.id;
+  if (a === "verify") { listings.find(l => l.id === id).verified = true; toast("E'lon tasdiqlandi"); }
+  else if (a === "del") { listings = listings.filter(l => l.id !== id); favs.delete(id); toast("E'lon o'chirildi"); }
+  else if (a === "delmate") { mates.splice(id, 1); toast("Anketa o'chirildi"); }
+  else if (a === "unfav") favs.delete(id);
+  else if (a === "contact") { contactOwner(id); return; }
+  else if (a === "tab") userTab = b.dataset.id;
+  else if (a === "back") { closePanel(); return; }
+  else if (a === "logout") { session = null; $("#loginBtn").textContent = "Kirish"; closePanel(); toast("Tizimdan chiqdingiz"); return; }
+  render(filtered()); renderMates(); renderPanel();
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id === "postForm" && document.body.classList.contains("panel-mode")) renderPanel();
+  if (e.target.id !== "loginForm") return;
+  e.preventDefault();
+  const f = new FormData(e.target), name = f.get("name").trim();
+  if (f.get("role") === "admin") {
+    if (name !== "admin" || f.get("pass") !== "admin123") return toast("Login yoki parol noto'g'ri");
+    session = { role: "admin", name: "Admin" };
+  } else {
+    session = { role: "user", name, phone: f.get("phone") };
+    if (!users.some(u => u.name === name)) users.push({ name, phone: f.get("phone") });
+  }
+  $("#loginBtn").textContent = "Panel";
+  closeModal(); openPanel();
+});
+
+/* Admin: e'lon egasi bilan bog'lanish */
+function contactOwner(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  const phone = (l.phone || "").trim();
+  openModal(`<h3>E'lon egasi bilan bog'lanish</h3>
+    <p class="muted">${esc(l.title)} · ${esc(l.district)} · $${l.price}</p>
+    <p style="margin-top:14px"><b>${esc(l.owner || "Uy egasi")}</b> ${stBadge(l)}</p>
+    <p style="margin-top:8px">Telefon: <b>${esc(phone || "ko'rsatilmagan")}</b></p>
+    <p>Telegram: <b>${l.tg ? "@" + esc(l.tg) : "ko'rsatilmagan"}</b></p>
+    <div class="contact-row">
+      ${phone ? `<a class="btn primary" href="tel:${esc(phone.replace(/\s/g, ""))}">📞 Qo'ng'iroq</a>` : ""}
+      ${l.tg ? `<a class="btn green" target="_blank" rel="noopener" href="https://t.me/${esc(l.tg)}">Telegramda yozish</a>` : ""}
+    </div>
+    ${phone || l.tg ? "" : '<p class="muted" style="margin-top:12px">Egasi aloqa ma\'lumotini kiritmagan.</p>'}`);
+}
+
+
+/* ===== Telegram bot integratsiyasi ===== */
+const TG = window.Telegram && Telegram.WebApp, INIT = TG ? TG.initData : "";
+const api = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: INIT, ...body }) }).then(r => r.json());
+if (TG) {
+  TG.ready(); TG.expand();
+  try { TG.setHeaderColor("#0F172A"); TG.setBackgroundColor("#F8FAFC"); } catch {}
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="https://t.me/"]');
+    if (a) { e.preventDefault(); TG.openTelegramLink(a.href); }
+  });
+}
+fetch("/api/listings").then(r => r.json()).then(list => {
+  const ids = new Set(listings.map(l => l.id));
+  listings = list.filter(l => !ids.has(l.id)).concat(listings);
+  render(filtered()); renderPanel();
+}).catch(() => {});
+if (INIT) api("/api/me").then(m => {
+  if (!m.id) return;
+  session = { role: m.admin ? "admin" : "user", name: m.name, phone: "" };
+  if (!users.some(u => u.name === m.name)) users.push({ name: m.name, phone: "" });
+  $("#loginBtn").textContent = "Panel";
+}).catch(() => {});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "postForm" || !INIT) return;
+  const l = listings[0];
+  api("/api/listings", { title: l.title, district: l.district, price: l.price, rooms: l.rooms, img: l.img, phone: l.phone }).then(s => {
+    if (s.id) { Object.assign(l, s, { img: s.img || l.img }); render(filtered()); renderPanel(); }
+  }).catch(() => toast("Serverga yuborib bo'lmadi"));
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act='verify'],[data-act='del']");
+  if (b && INIT) api(`/api/listings/${b.dataset.id}/${b.dataset.act}`).catch(() => {});
+});
+</script>
+</body>
+</html>
